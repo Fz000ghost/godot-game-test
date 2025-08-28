@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://1ukeb1gkgs70"]
+
+[ext_resource type="Script" path="res://Scenes/healing.gd" id="1_iy08a"]
+[ext_resource type="Texture2D" uid="uid://mpe6varq432j" path="res://Assets/healingCrystal.png" id="1_nbnpb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmar5"]
+atlas = ExtResource("1_nbnpb")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4rcd"]
+atlas = ExtResource("1_nbnpb")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c8qq8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmar5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4rcd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cds7w"]
+radius = 4.52769
+
+[node name="Healing" type="CharacterBody2D"]
+process_mode = 1
+scale = Vector2(2, 2)
+collision_mask = 0
+script = ExtResource("1_iy08a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+sprite_frames = SubResource("SpriteFrames_c8qq8")
+autoplay = "default"
+frame_progress = 0.184729
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-1.5, -1)
+shape = SubResource("CircleShape2D_cds7w")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

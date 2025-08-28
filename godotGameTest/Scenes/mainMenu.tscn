@@ -1,0 +1,87 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxo8jgbc1phe5"]
+
+[ext_resource type="FontFile" uid="uid://coggqtp3xscrb" path="res://Assets/pixeloid-font/PixeloidMono-d94EV.ttf" id="1_1pqko"]
+[ext_resource type="Script" path="res://Scripts/mainMenu.gd" id="1_8w2jc"]
+[ext_resource type="FontFile" uid="uid://cm8ppkoplcc1x" path="res://Assets/pixeloid-font/PixeloidSansBold-PKnYd.ttf" id="2_6n8d1"]
+
+[node name="mainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8w2jc")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -588.0
+offset_top = -342.0
+offset_right = 588.0
+offset_bottom = 342.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="."]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.470486
+anchor_top = 0.490741
+anchor_right = 0.550347
+anchor_bottom = 0.564815
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.364706, 0.364706, 0.364706, 1)
+theme_override_fonts/font = ExtResource("1_1pqko")
+theme_override_font_sizes/font_size = 32
+action_mode = 0
+text = "PLAY"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Exit" type="Button" parent="."]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.470486
+anchor_top = 0.574074
+anchor_right = 0.550347
+anchor_bottom = 0.648148
+offset_bottom = 3.05176e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.364706, 0.364706, 0.364706, 1)
+theme_override_fonts/font = ExtResource("1_1pqko")
+theme_override_font_sizes/font_size = 32
+action_mode = 0
+text = "EXIT"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.326389
+anchor_top = 0.158951
+anchor_right = 0.673611
+anchor_bottom = 0.294753
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_6n8d1")
+theme_override_font_sizes/font_size = 72
+text = "My Game"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

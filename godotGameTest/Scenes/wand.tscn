@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://c22cmd020rkkv"]
+
+[ext_resource type="Script" path="res://Scripts/wand.gd" id="1_m5om6"]
+[ext_resource type="Texture2D" uid="uid://dpum4jav0tba5" path="res://Assets/wand.png" id="1_u8csr"]
+[ext_resource type="AudioStream" uid="uid://p78qoxbwgcja" path="res://Assets/Laser_shoot 12.wav" id="3_7e4th"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jbj3v"]
+radius = 130.384
+
+[node name="Wand" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_m5om6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_jbj3v")
+
+[node name="Pivot" type="Marker2D" parent="."]
+
+[node name="Wand" type="Sprite2D" parent="Pivot"]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(24, 0)
+rotation = 0.785398
+texture = ExtResource("1_u8csr")
+
+[node name="ShootingPoint" type="Marker2D" parent="Pivot/Wand"]
+unique_name_in_owner = true
+position = Vector2(5, -5)
+rotation = -0.785398
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="BulletSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_7e4th")
+volume_db = -40.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://ccssrpgj4vowk"]
+
+[ext_resource type="Texture2D" uid="uid://38vg3tgnaaqy" path="res://Assets/pine_tree_white_big.png" id="1_pf7t8"]
+[ext_resource type="Texture2D" uid="uid://c1c8n4akiooqp" path="res://Assets/oak_tree_big.png" id="1_y2w4b"]
+[ext_resource type="Script" path="res://Scripts/AnimatedSprite2D.gd" id="3_j6spy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mcuip"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_y2w4b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_pf7t8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhhyu"]
+size = Vector2(13.3333, 13.3333)
+
+[node name="Tree" type="StaticBody2D"]
+collision_layer = 3
+collision_mask = 3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_mcuip")
+frame = 1
+frame_progress = 0.366391
+script = ExtResource("3_j6spy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 36)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_dhhyu")
